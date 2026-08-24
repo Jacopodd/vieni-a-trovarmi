@@ -2,13 +2,18 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // --------------------------------------------------------
+    // VISITE
+    // --------------------------------------------------------
     match /visits/{visitId} {
-      // Il calendario è leggibile da chiunque conosca l'URL.
+
+      // Il calendario è visibile a chi conosce il link.
       allow read: if true;
 
-      // Chiunque conosca l'URL può aggiungere una visita,
-      // ma solo con questi campi e tipi.
+      // Nuove visite.
       allow create: if
+
         request.resource.data.keys().hasOnly([
           'name',
           'startDate',
@@ -16,19 +21,93 @@ service cloud.firestore {
           'ticketsBought',
           'createdAt'
         ])
+
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 60
+
         && request.resource.data.startDate is string
         && request.resource.data.startDate.size() == 10
+
         && request.resource.data.endDate is string
         && request.resource.data.endDate.size() == 10
-        && request.resource.data.startDate <= request.resource.data.endDate
+
+        && request.resource.data.startDate
+           <=
+           request.resource.data.endDate
+
         && request.resource.data.ticketsBought is bool
+
         && request.resource.data.createdAt is timestamp;
 
-      // Dal sito pubblico non si possono modificare o cancellare visite.
+      // Dal sito pubblico non si modificano
+      // o cancellano visite esistenti.
       allow update, delete: if false;
+    }
+
+
+    // --------------------------------------------------------
+    // OCCUPANCY
+    //
+    // Documento per ogni data:
+    //
+    // occupancy/2026-09-10
+    // {
+    //   count: 1,
+    //   updatedAt: timestamp
+    // }
+    //
+    // Serve alla transaction di app.js.
+    // --------------------------------------------------------
+    match /occupancy/{dateKey} {
+
+      allow read: if true;
+
+
+      // Primo posto occupato per quella data.
+      //
+      // Permettiamo count 1 oppure 2:
+      // count 2 serve se esiste già una vecchia visita
+      // confermata creata prima dell'introduzione
+      // del sistema occupancy.
+      allow create: if
+
+        request.resource.data.keys().hasOnly([
+          'count',
+          'updatedAt'
+        ])
+
+        && request.resource.data.count is int
+
+        && request.resource.data.count >= 1
+
+        && request.resource.data.count <= 2
+
+        && request.resource.data.updatedAt is timestamp;
+
+
+      // Successive conferme:
+      // il contatore può SOLO aumentare di 1
+      // e non può mai superare 2.
+      allow update: if
+
+        request.resource.data.keys().hasOnly([
+          'count',
+          'updatedAt'
+        ])
+
+        && request.resource.data.count is int
+
+        && request.resource.data.count
+           ==
+           resource.data.count + 1
+
+        && request.resource.data.count <= 2
+
+        && request.resource.data.updatedAt is timestamp;
+
+
+      allow delete: if false;
     }
   }
 }
