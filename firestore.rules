@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /visits/{visitId} {
+      // Il calendario è leggibile da chiunque conosca l'URL.
+      allow read: if true;
+
+      // Chiunque conosca l'URL può aggiungere una visita,
+      // ma solo con questi campi e tipi.
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'name',
+          'startDate',
+          'endDate',
+          'ticketsBought',
+          'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.startDate is string
+        && request.resource.data.startDate.size() == 10
+        && request.resource.data.endDate is string
+        && request.resource.data.endDate.size() == 10
+        && request.resource.data.startDate <= request.resource.data.endDate
+        && request.resource.data.ticketsBought is bool
+        && request.resource.data.createdAt is timestamp;
+
+      // Dal sito pubblico non si possono modificare o cancellare visite.
+      allow update, delete: if false;
+    }
+  }
+}

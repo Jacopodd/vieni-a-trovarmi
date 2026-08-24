@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>Madrid, quando vieni?</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-kicker">MADRID · PRIVATE INVITATION</div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Madrid ti aspetta.</h1>
+
+          <p class="hero-lead">
+            Dimmi solo quando arrivi. Al resto penserà Madrid:
+            calici pieni, tavoli lunghi, sguardi complici, notti senza fretta
+            e quella sottile sensazione che certi desideri qui trovino il loro spazio.
+            <strong>Quello che succede a Madrid, rimane a Madrid!</strong>
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-button" id="openVisitModal" type="button">
+              Scegli le tue date
+            </button>
+            <span class="microcopy">
+              Una visita, un brindisi, qualche segreto ben custodito.
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-visual">
+          <div class="mask-card">
+            <span class="mask-label">MIDNIGHT MOOD</span>
+
+            <div class="mask-art" aria-hidden="true">
+              <svg viewBox="0 0 640 420" class="mask-svg" role="img" aria-label="Maschera elegante in stile premium">
+                <defs>
+                  <linearGradient id="maskGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f2d7a1" />
+                    <stop offset="40%" stop-color="#c8a96b" />
+                    <stop offset="100%" stop-color="#8f6d36" />
+                  </linearGradient>
+
+                  <linearGradient id="maskDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#171717" />
+                    <stop offset="100%" stop-color="#070707" />
+                  </linearGradient>
+
+                  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.35" />
+                  </filter>
+                </defs>
+
+                <!-- shadow -->
+                <path
+                  d="M134 230
+                     C152 152, 240 118, 306 146
+                     C316 150, 324 161, 320 172
+                     C316 183, 326 188, 334 180
+                     C389 126, 497 150, 530 220
+                     C509 233, 483 245, 450 250
+                     C408 256, 375 248, 339 225
+                     C327 217, 314 217, 301 225
+                     C258 253, 203 261, 156 247
+                     C145 244, 138 239, 134 230Z"
+                  fill="rgba(0,0,0,0.16)"
+                  transform="translate(18, 22)"
+                />
+
+                <!-- outer mask -->
+                <path
+                  filter="url(#softShadow)"
+                  d="M120 210
+                     C138 138, 226 106, 292 132
+                     C312 140, 320 154, 320 168
+                     C320 180, 329 184, 338 176
+                     C394 122, 503 144, 538 212
+                     C523 228, 498 243, 461 251
+                     C414 261, 373 252, 337 225
+                     C326 217, 314 217, 303 225
+                     C258 259, 203 265, 151 247
+                     C137 242, 126 233, 120 210Z"
+                  fill="url(#maskDark)"
+                  stroke="url(#maskGold)"
+                  stroke-width="4"
+                />
+
+                <!-- left eye -->
+                <path
+                  d="M176 194
+                     C217 160, 264 155, 305 190
+                     C267 211, 217 213, 176 194Z"
+                  fill="#0a0a0a"
+                  stroke="url(#maskGold)"
+                  stroke-width="3"
+                />
+
+                <!-- right eye -->
+                <path
+                  d="M334 190
+                     C375 155, 422 160, 463 194
+                     C422 213, 372 211, 334 190Z"
+                  fill="#0a0a0a"
+                  stroke="url(#maskGold)"
+                  stroke-width="3"
+                />
+
+                <!-- center bridge -->
+                <path
+                  d="M302 169
+                     C312 185, 328 185, 338 169"
+                  fill="none"
+                  stroke="url(#maskGold)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+
+                <!-- left upper sweep -->
+                <path
+                  d="M145 160
+                     C170 132, 210 118, 250 124"
+                  fill="none"
+                  stroke="url(#maskGold)"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+
+                <!-- right upper sweep -->
+                <path
+                  d="M392 124
+                     C432 118, 472 132, 498 160"
+                  fill="none"
+                  stroke="url(#maskGold)"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+
+                <!-- decorative dots left -->
+                <g fill="#e8d2a4">
+                  <circle cx="194" cy="137" r="6"/>
+                  <circle cx="216" cy="134" r="6"/>
+                  <circle cx="239" cy="136" r="6"/>
+                  <circle cx="261" cy="141" r="6"/>
+                  <circle cx="282" cy="152" r="6"/>
+                  <circle cx="298" cy="169" r="6"/>
+                  <circle cx="309" cy="189" r="6"/>
+                </g>
+
+                <!-- decorative dots right -->
+                <g fill="#e8d2a4">
+                  <circle cx="344" cy="189" r="6"/>
+                  <circle cx="356" cy="169" r="6"/>
+                  <circle cx="372" cy="152" r="6"/>
+                  <circle cx="393" cy="141" r="6"/>
+                  <circle cx="415" cy="136" r="6"/>
+                  <circle cx="438" cy="134" r="6"/>
+                  <circle cx="460" cy="137" r="6"/>
+                </g>
+
+                <!-- small glow lines -->
+                <path d="M110 275 C160 295, 220 304, 282 294" fill="none" stroke="rgba(200,169,107,0.18)" stroke-width="2"/>
+                <path d="M360 294 C422 304, 481 295, 530 275" fill="none" stroke="rgba(200,169,107,0.18)" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <p class="mask-copy">
+              Eleganza, mistero e il tipo di weekend che non ha bisogno
+              di troppe spiegazioni.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="calendar-card" aria-label="Calendario visite">
+      <div class="calendar-toolbar">
+        <div class="month-nav">
+          <button class="icon-button" id="prevMonth" type="button" aria-label="Mese precedente">←</button>
+          <button class="ghost-button" id="todayButton" type="button">Oggi</button>
+          <button class="icon-button" id="nextMonth" type="button" aria-label="Mese successivo">→</button>
+        </div>
+
+        <div class="month-heading">
+          <span class="section-label">CALENDARIO</span>
+          <h2 id="monthLabel" aria-live="polite"></h2>
+        </div>
+
+        <div class="legend" aria-label="Legenda">
+          <span><i class="dot dot-bought"></i> Confermato</span>
+          <span><i class="dot dot-pending"></i> Indicativo</span>
+        </div>
+      </div>
+
+      <div class="selection-hint" id="selectionHint">
+        Seleziona il giorno di arrivo.
+      </div>
+
+      <div class="weekdays" aria-hidden="true">
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mer</span>
+        <span>Gio</span>
+        <span>Ven</span>
+        <span>Sab</span>
+        <span>Dom</span>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <section class="upcoming">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">GUEST LIST</span>
+          <h2>Prossimi arrivi</h2>
+        </div>
+        <span id="visitCount" class="count-pill">0</span>
+      </div>
+
+      <div id="upcomingList" class="visit-list">
+        <p class="empty-state">La guest list è ancora vuota.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Madrid, late nights & hidden intentions.</span>
+      <span>See you soon.</span>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="visitModal">
+    <form class="modal-card" id="visitForm" method="dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-label">NUOVA VISITA</span>
+          <h2>Quando arrivi?</h2>
+        </div>
+        <button class="close-button" id="closeModal" type="button" aria-label="Chiudi">×</button>
+      </div>
+
+      <label class="field">
+        <span>Nome</span>
+        <input
+          id="visitorName"
+          name="visitorName"
+          type="text"
+          maxlength="60"
+          placeholder="Il tuo nome"
+          autocomplete="name"
+          required
+        />
+      </label>
+
+      <div class="date-row">
+        <label class="field">
+          <span>Arrivo</span>
+          <input id="startDate" name="startDate" type="date" required />
+        </label>
+
+        <label class="field">
+          <span>Partenza</span>
+          <input id="endDate" name="endDate" type="date" required />
+        </label>
+      </div>
+
+      <fieldset class="ticket-fieldset">
+        <legend>Biglietti</legend>
+
+        <label class="radio-card">
+          <input type="radio" name="tickets" value="bought" checked />
+          <span class="radio-copy">
+            <strong>Già comprati</strong>
+            <small>Presenza confermata</small>
+          </span>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="tickets" value="pending" />
+          <span class="radio-copy">
+            <strong>Non ancora</strong>
+            <small>Date ancora indicative</small>
+          </span>
+        </label>
+      </fieldset>
+
+      <p id="formError" class="form-error" role="alert"></p>
+
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancelModal" type="button">Annulla</button>
+        <button class="primary-button" id="submitVisit" type="submit">Aggiungi alla guest list</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
